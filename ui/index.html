@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' http: https: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="header">
+  <div id="tabbar" data-drag>
+    <div id="stripWrap" data-drag>
+      <div id="strip" role="tablist" aria-label="Вкладки" data-drag></div>
+      <div id="lamp" aria-hidden="true"></div>
+    </div>
+    <button id="newTab" class="icon-btn" data-icon="plus" data-command="newTab" title="Новая вкладка (Ctrl+T)" aria-label="Новая вкладка"></button>
+    <div id="dragSpace" data-drag></div>
+    <div id="windowButtons">
+      <button class="win-btn" data-window="minimize" data-icon="minimize" aria-label="Свернуть"></button>
+      <button class="win-btn" data-window="maximize" data-icon="maximize" aria-label="Развернуть"></button>
+      <button class="win-btn close" data-window="close" data-icon="cross" aria-label="Закрыть окно"></button>
+    </div>
+  </div>
+
+  <nav id="toolbar" aria-label="Навигация">
+    <button id="back" class="icon-btn" data-icon="back" data-command="back" title="Назад (Alt+←)" aria-label="Назад"></button>
+    <button id="forward" class="icon-btn" data-icon="forward" data-command="forward" title="Вперёд (Alt+→)" aria-label="Вперёд"></button>
+    <button id="reload" class="icon-btn" data-icon="reload" title="Обновить (F5)" aria-label="Обновить"></button>
+    <form id="omnibox" autocomplete="off">
+      <span id="siteInfo"></span>
+      <input id="address" type="text" spellcheck="false" placeholder="Поиск или адрес сайта" aria-label="Поиск или адрес сайта">
+      <button type="button" id="star" class="icon-btn" data-icon="star" data-command="bookmark" title="В закладки (Ctrl+D)" aria-label="В закладки"></button>
+    </form>
+    <button id="memoryChip" title="Память и режимы" aria-label="Память и режимы"><span class="bulb"></span><span id="memoryText"></span></button>
+    <button id="updateButton" type="button" hidden></button>
+    <button id="menuButton" class="icon-btn" data-icon="menu" title="Меню" aria-label="Меню" aria-expanded="false"></button>
+    <div id="progress" aria-hidden="true"></div>
+  </nav>
+
+  <div id="bookmarksBar" hidden></div>
+</header>
+
+<main id="pages">
+  <!-- Новая вкладка -->
+  <section id="page-newtab" class="page" hidden>
+    <div id="wallpaper" aria-hidden="true"></div>
+    <div id="wallpaperShade" aria-hidden="true"></div>
+    <div class="home">
+      <div id="clockBlock">
+        <div id="clock"></div>
+        <div id="date"></div>
+      </div>
+      <div id="privateNote" hidden>
+        <h1>Приватная вкладка</h1>
+        <p>История, значки сайтов и cookies этой вкладки не сохраняются. Скачанные файлы и закладки остаются на компьютере. Провайдер и сайты по-прежнему видят ваши посещения.</p>
+      </div>
+      <form id="homeSearch" autocomplete="off">
+        <span data-icon="search"></span>
+        <input id="homeInput" type="text" spellcheck="false" placeholder="Найти в интернете или открыть сайт" aria-label="Поиск">
+      </form>
+      <div id="shortcuts"></div>
+    </div>
+    <button id="homeMemory" type="button"></button>
+    <button id="homeCustomize" type="button" data-command="settings"><span data-icon="image"></span><span>Обои и настройки</span></button>
+  </section>
+
+  <!-- Настройки -->
+  <section id="page-settings" class="page doc" hidden>
+    <nav class="side" aria-label="Разделы настроек">
+      <h1>Настройки</h1>
+      <button type="button" data-goto="s-look">Внешний вид</button>
+      <button type="button" data-goto="s-wall">Обои</button>
+      <button type="button" data-goto="s-memory">Память</button>
+      <button type="button" data-goto="s-search">Поиск и запуск</button>
+      <button type="button" data-goto="s-privacy">Приватность</button>
+      <button type="button" data-goto="s-update">Обновления</button>
+      <button type="button" data-goto="s-keys">Горячие клавиши</button>
+      <button type="button" data-command="about">О Lumi</button>
+    </nav>
+    <div class="column">
+
+      <section id="s-look">
+        <h2>Внешний вид</h2>
+        <div class="row">
+          <div class="label">Тема</div>
+          <fieldset class="segmented" data-key="theme" aria-label="Тема">
+            <label><input type="radio" name="theme" value="system"><span>Как в Windows</span></label>
+            <label><input type="radio" name="theme" value="light"><span>Светлая</span></label>
+            <label><input type="radio" name="theme" value="dark"><span>Тёмная</span></label>
+          </fieldset>
+        </div>
+        <div class="row">
+          <div class="label">Цвет света</div>
+          <fieldset class="swatches" data-key="accent" aria-label="Цвет света">
+            <label title="Янтарный"><input type="radio" name="accent" value="amber"><span data-accent="amber"></span></label>
+            <label title="Фиолетовый"><input type="radio" name="accent" value="violet"><span data-accent="violet"></span></label>
+            <label title="Мятный"><input type="radio" name="accent" value="mint"><span data-accent="mint"></span></label>
+            <label title="Голубой"><input type="radio" name="accent" value="sky"><span data-accent="sky"></span></label>
+            <label title="Коралловый"><input type="radio" name="accent" value="coral"><span data-accent="coral"></span></label>
+          </fieldset>
+        </div>
+        <div class="row">
+          <div class="label">Анимации<small>Открытие, закрытие и перестановка вкладок</small></div>
+          <fieldset class="segmented" data-key="animations" aria-label="Анимации">
+            <label><input type="radio" name="animations" value="smooth"><span>Плавные</span></label>
+            <label><input type="radio" name="animations" value="fast"><span>Быстрые</span></label>
+            <label><input type="radio" name="animations" value="off"><span>Без них</span></label>
+          </fieldset>
+        </div>
+        <label class="row">
+          <div class="label">Компактные панели<small>Больше места для сайта</small></div>
+          <input type="checkbox" class="switch" data-key="compact">
+        </label>
+        <label class="row">
+          <div class="label">Панель закладок<small>Ctrl+Shift+B</small></div>
+          <input type="checkbox" class="switch" data-key="bookmarksBar">
+        </label>
+      </section>
+
+      <section id="s-wall">
+        <h2>Обои новой вкладки</h2>
+        <fieldset class="walls" data-key="wallpaper" aria-label="Обои">
+          <label><input type="radio" name="wallpaper" value="aurora"><span class="thumb wp-aurora"></span><b>Сияние</b></label>
+          <label><input type="radio" name="wallpaper" value="dawn"><span class="thumb wp-dawn"></span><b>Рассвет</b></label>
+          <label><input type="radio" name="wallpaper" value="ocean"><span class="thumb wp-ocean"></span><b>Глубина</b></label>
+          <label><input type="radio" name="wallpaper" value="forest"><span class="thumb wp-forest"></span><b>Хвоя</b></label>
+          <label><input type="radio" name="wallpaper" value="dusk"><span class="thumb wp-dusk"></span><b>Закат</b></label>
+          <label><input type="radio" name="wallpaper" value="graphite"><span class="thumb wp-graphite"></span><b>Графит</b></label>
+          <label><input type="radio" name="wallpaper" value="solid"><span class="thumb" id="solidThumb"></span><b>Один цвет</b></label>
+          <label><input type="radio" name="wallpaper" value="windows"><span class="thumb" id="windowsThumb"></span><b>Как на рабочем столе</b></label>
+          <label><input type="radio" name="wallpaper" value="custom"><span class="thumb" id="customThumb"></span><b>Своя картинка</b></label>
+        </fieldset>
+        <div class="row">
+          <div class="label">Своя картинка<small>Уменьшается до размера экрана, чтобы не занимать лишнюю память</small></div>
+          <button type="button" class="button" id="pickWallpaper">Выбрать файл</button>
+          <input type="file" id="wallpaperFile" accept="image/*" hidden>
+        </div>
+        <p id="wallpaperError" class="error" role="alert" hidden></p>
+        <label class="row">
+          <div class="label">Цвет для «Одного цвета»</div>
+          <input type="color" data-key="solidColor">
+        </label>
+        <label class="row">
+          <div class="label">Затемнение обоев</div>
+          <input type="range" data-key="wallpaperDim" min="0" max="70" step="5">
+        </label>
+        <label class="row">
+          <div class="label">Слайд-шоу<small>Обои меняются по очереди</small></div>
+          <input type="checkbox" class="switch" data-key="slideshow">
+        </label>
+        <label class="row">
+          <div class="label">Менять каждые (минут)</div>
+          <input type="number" data-key="slideshowMinutes" min="1" max="1440">
+        </label>
+        <label class="row">
+          <div class="label">Часы и дата</div>
+          <input type="checkbox" class="switch" data-key="showClock">
+        </label>
+        <label class="row">
+          <div class="label">Ярлыки сайтов<small>Закладки и часто посещаемые</small></div>
+          <input type="checkbox" class="switch" data-key="showShortcuts">
+        </label>
+      </section>
+
+      <section id="s-memory">
+        <h2>Память</h2>
+        <div class="row">
+          <div class="label">Режим</div>
+          <fieldset class="segmented" data-key="memoryMode" aria-label="Режим памяти">
+            <label><input type="radio" name="memoryMode" value="minimum"><span>Минимум</span></label>
+            <label><input type="radio" name="memoryMode" value="balance"><span>Баланс</span></label>
+            <label><input type="radio" name="memoryMode" value="maximum"><span>Максимум</span></label>
+          </fieldset>
+        </div>
+        <p class="hint mode-description"></p>
+        <p class="hint">Таймеры применяются сразу. Экономия на процессах движка включается после перезапуска Lumi.</p>
+        <label class="row">
+          <div class="label">Показывать расход памяти<small>Рядом с адресной строкой</small></div>
+          <input type="checkbox" class="switch" data-key="showMemory">
+        </label>
+        <label class="row">
+          <div class="label">Усыплять через (минут)<small>0 — как задано режимом. Спящая вкладка сохраняет всё содержимое</small></div>
+          <input type="number" data-key="suspendMinutes" min="0" max="1440">
+        </label>
+        <label class="row">
+          <div class="label">Выгружать через (минут)<small>0 — как задано режимом. Выгруженная вкладка загрузится заново: история «Назад» и незаконченный ввод пропадут</small></div>
+          <input type="number" data-key="discardMinutes" min="0" max="1440">
+        </label>
+        <label class="row">
+          <div class="label">Вкладок в памяти, не больше<small>0 — как задано режимом</small></div>
+          <input type="number" data-key="maxLoadedTabs" min="0" max="100">
+        </label>
+        <label class="row stack">
+          <div class="label">Не усыплять эти сайты<small>По одному адресу в строке, например mail.google.com. Вкладки со звуком не усыпляются и без списка</small></div>
+          <textarea data-key="neverSleep" rows="4" spellcheck="false" placeholder="youtube.com"></textarea>
+        </label>
+      </section>
+
+      <section id="s-search">
+        <h2>Поиск и запуск</h2>
+        <label class="row">
+          <div class="label">Поисковая система</div>
+          <select data-key="search">
+            <option value="google">Google</option>
+            <option value="yandex">Яндекс</option>
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="bing">Bing</option>
+          </select>
+        </label>
+        <div class="row">
+          <div class="label">При запуске<small>Восстановленные вкладки загружаются, только когда вы их открываете</small></div>
+          <fieldset class="segmented" data-key="restoreSession" data-type="bool" aria-label="При запуске">
+            <label><input type="radio" name="restoreSession" value="true"><span>Прошлые вкладки</span></label>
+            <label><input type="radio" name="restoreSession" value="false"><span>Новая вкладка</span></label>
+          </fieldset>
+        </div>
+      </section>
+
+      <section id="s-privacy">
+        <h2>Приватность</h2>
+        <div class="row stack">
+          <div class="label">Защита от слежки<small>Встроенная защита движка. Меньше трекеров — быстрее загрузка; «Строгая» может сломать некоторые сайты</small></div>
+          <fieldset class="segmented" data-key="tracking" aria-label="Защита от слежки">
+            <label><input type="radio" name="tracking" value="off"><span>Выключена</span></label>
+            <label><input type="radio" name="tracking" value="basic"><span>Базовая</span></label>
+            <label><input type="radio" name="tracking" value="balanced"><span>Обычная</span></label>
+            <label><input type="radio" name="tracking" value="strict"><span>Строгая</span></label>
+          </fieldset>
+        </div>
+        <label class="row">
+          <div class="label">Очищать историю при выходе</div>
+          <input type="checkbox" class="switch" data-key="clearHistoryOnExit">
+        </label>
+        <div class="row">
+          <div class="label">История посещений</div>
+          <button type="button" class="button danger" data-clear="history" data-done="История очищена">Очистить историю</button>
+        </div>
+        <div class="row">
+          <div class="label">Cookies и данные сайтов<small>Вы выйдете из аккаунтов на сайтах</small></div>
+          <button type="button" class="button danger" data-clear="siteData" data-done="Данные удалены">Удалить данные</button>
+        </div>
+      </section>
+
+      <section id="s-update">
+        <h2>Обновления</h2>
+        <div class="row">
+          <div class="label"><span class="current-version"></span><small class="update-status"></small></div>
+          <button type="button" class="button check-update">Проверить сейчас</button>
+        </div>
+        <label class="row">
+          <div class="label">Искать новые версии сам<small>Раз в несколько часов, пока Lumi открыт. Само ничего не ставится: сначала появится кнопка «Обновить»</small></div>
+          <input type="checkbox" class="switch" data-key="autoUpdate">
+        </label>
+        <div class="row stack">
+          <div class="label">Откуда брать обновления<small>Репозиторий на GitHub в виде «владелец/имя». Он должен быть открытым, а в его «Releases» лежать файл Lumi.exe. Lumi, собранный на GitHub Actions, знает свой репозиторий сам</small></div>
+          <input type="text" id="updateRepo" data-key="updateRepo" spellcheck="false" autocomplete="off" placeholder="владелец/имя">
+          <p class="hint error" id="updateRepoError" hidden>Это не похоже на репозиторий GitHub. Нужно «владелец/имя» или ссылка вида https://github.com/владелец/имя.</p>
+        </div>
+      </section>
+
+      <section id="s-keys">
+        <h2>Горячие клавиши</h2>
+        <dl class="keys">
+          <dt>Ctrl+T</dt><dd>Новая вкладка</dd>
+          <dt>Ctrl+Shift+N</dt><dd>Приватная вкладка</dd>
+          <dt>Ctrl+W</dt><dd>Закрыть вкладку</dd>
+          <dt>Ctrl+Shift+T</dt><dd>Вернуть закрытую</dd>
+          <dt>Ctrl+Tab</dt><dd>Следующая вкладка</dd>
+          <dt>Ctrl+1…9</dt><dd>Вкладка по номеру, 9 — последняя</dd>
+          <dt>Ctrl+L</dt><dd>Адресная строка</dd>
+          <dt>Ctrl+D</dt><dd>Добавить в закладки</dd>
+          <dt>Ctrl+H</dt><dd>История</dd>
+          <dt>Ctrl+Shift+O</dt><dd>Закладки</dd>
+          <dt>Ctrl+J</dt><dd>Загрузки</dd>
+          <dt>Ctrl+F</dt><dd>Поиск по странице</dd>
+          <dt>Ctrl+плюс / минус</dt><dd>Масштаб</dd>
+          <dt>Alt+← / →</dt><dd>Назад и вперёд</dd>
+          <dt>F11</dt><dd>Полный экран</dd>
+          <dt>F12</dt><dd>Инструменты разработчика</dd>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <!-- История -->
+  <section id="page-history" class="page doc" hidden>
+    <div class="column wide">
+      <div class="titlebar">
+        <h1>История</h1>
+        <input type="search" id="historySearch" placeholder="Искать в истории" aria-label="Искать в истории">
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </section>
+
+  <!-- Закладки -->
+  <section id="page-bookmarks" class="page doc" hidden>
+    <div class="column wide">
+      <div class="titlebar"><h1>Закладки</h1></div>
+      <div id="bookmarkList"></div>
+    </div>
+  </section>
+
+  <!-- О программе -->
+  <section id="page-about" class="page doc" hidden>
+    <div class="column">
+      <h1>Lumi <span class="current-version-number"></span></h1>
+      <div class="about-update">
+        <span class="update-status"></span>
+        <button type="button" class="button check-update">Проверить обновления</button>
+      </div>
+      <p>Лёгкий браузер для Windows. Окно, вкладки и управление памятью написаны на Rust, страницы показывает Microsoft Edge WebView2 — это движок Chromium, поэтому сайты выглядят и работают как обычно.</p>
+      <h2>Как Lumi экономит память</h2>
+      <p>Пустые вкладки, настройки и история не создают отдельных страниц движка. Фоновые вкладки сначала засыпают, потом выгружаются — по правилам выбранного режима. Свёрнутое окно тоже освобождает память.</p>
+      <p>Одна открытая страница занимает примерно столько же, сколько в Chrome или Edge: движок тот же. Разница появляется, когда вкладок много.</p>
+    </div>
+  </section>
+
+  <!-- Под сайтом (виден лишь мгновение, пока грузится страница) -->
+  <section id="page-web" class="page" hidden></section>
+</main>
+
+<aside id="panel" aria-label="Меню и память" hidden>
+  <div class="panel-head">
+    <h2>Память</h2>
+    <button type="button" class="icon-btn" id="panelClose" data-icon="cross" aria-label="Закрыть меню"></button>
+  </div>
+  <div class="panel-scroll">
+    <section id="updateCard" class="update-card" hidden>
+      <div id="updateTitle" class="update-title"></div>
+      <p id="updateNotes" class="update-notes"></p>
+      <p id="updateNote" class="hint">Lumi перезапустится сам, вкладки вернутся. Всё, что вы не успели ввести на страницах, пропадёт.</p>
+      <p id="updateError" class="hint error" hidden></p>
+      <button type="button" id="updateInstall" class="button wide primary">Обновить и перезапустить</button>
+    </section>
+    <div class="meter">
+      <div id="panelUsed"></div>
+      <div id="panelCounts"></div>
+      <div id="lights" aria-label="Вкладки: горят — работают, тусклые — спят, пустые — выгружены"></div>
+    </div>
+    <fieldset class="segmented wide" data-key="memoryMode" aria-label="Режим памяти">
+      <label><input type="radio" name="panelMode" value="minimum"><span>Минимум</span></label>
+      <label><input type="radio" name="panelMode" value="balance"><span>Баланс</span></label>
+      <label><input type="radio" name="panelMode" value="maximum"><span>Максимум</span></label>
+    </fieldset>
+    <p class="hint mode-description"></p>
+    <button type="button" class="button wide" data-command="freeMemory">Выгрузить фоновые вкладки</button>
+
+    <div class="menu">
+      <button type="button" data-command="newTab"><span>Новая вкладка</span><kbd>Ctrl+T</kbd></button>
+      <button type="button" data-command="newPrivate"><span>Приватная вкладка</span><kbd>Ctrl+Shift+N</kbd></button>
+      <button type="button" data-command="reopen" id="menuReopen"><span>Вернуть закрытую</span><kbd>Ctrl+Shift+T</kbd></button>
+      <hr>
+      <button type="button" data-command="history"><span>История</span><kbd>Ctrl+H</kbd></button>
+      <button type="button" data-command="bookmarks"><span>Закладки</span><kbd>Ctrl+Shift+O</kbd></button>
+      <button type="button" data-command="downloads"><span>Загрузки</span><kbd>Ctrl+J</kbd></button>
+      <hr>
+      <button type="button" data-command="print" data-needs-page><span>Печать</span><kbd>Ctrl+P</kbd></button>
+      <button type="button" data-command="devtools" data-needs-page><span>Инструменты разработчика</span><kbd>F12</kbd></button>
+      <button type="button" data-command="fullscreen"><span>Полный экран</span><kbd>F11</kbd></button>
+      <hr>
+      <button type="button" data-command="settings"><span>Настройки</span><kbd>Ctrl+,</kbd></button>
+      <button type="button" data-command="about"><span>О Lumi</span></button>
+    </div>
+  </div>
+</aside>
+
+<div id="resizers" aria-hidden="true">
+  <i data-edge="n"></i><i data-edge="s"></i><i data-edge="e"></i><i data-edge="w"></i>
+  <i data-edge="ne"></i><i data-edge="nw"></i><i data-edge="se"></i><i data-edge="sw"></i>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

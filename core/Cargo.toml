@@ -1,0 +1,8 @@
+[package]
+name = "lumi-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Логика браузера Lumi: вкладки, режимы памяти, настройки. Без внешних зависимостей."
+
+[dependencies]
